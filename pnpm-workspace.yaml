@@ -1,0 +1,4 @@
+# sharp (dépendance optionnelle de Next) ne sert qu'à l'optimisation d'images à
+# la volée : inutile pour un export statique sans next/image.
+allowBuilds:
+  sharp: false
