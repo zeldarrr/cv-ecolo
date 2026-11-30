@@ -38,14 +38,6 @@ const nomItem = (it: string | [string, string]) => (Array.isArray(it) ? it[0] : 
 
 /* ---------- petits composants ---------- */
 
-function Icon({ name, cls = '' }: { name: string; cls?: string }) {
-  return (
-    <svg className={`md-icon ${cls}`.trim()} aria-hidden="true">
-      <use href={`#i-${name}`} />
-    </svg>
-  );
-}
-
 /* Les textes du CV n'utilisent que <strong> : on le rend en JSX plutôt que
    d'injecter du HTML. */
 function Rich({ text }: { text: string }) {
@@ -75,9 +67,9 @@ const sur = (h?: string) => typeof h === 'string' && /^(https:|mailto:|tel:|\/)/
 function Lien({ x }: { x: { lien?: string; href?: string } }) {
   if (!x.lien || !sur(x.href)) return null;
   return (
-    <span className="lien">
-      <a href={x.href!.trim()}>{x.lien}</a>
-    </span>
+    <a className="lien" href={x.href!.trim()}>
+      {x.lien}
+    </a>
   );
 }
 
@@ -130,9 +122,7 @@ export function Sheet({ lang }: { lang: Lang }) {
         <span className="what">{t(p.nom)}</span>
         <Lien x={p} />
       </div>
-      <p className="who">
-        <span className="where">{t(p.role)}</span>
-      </p>
+      <p className="who where">{t(p.role)}</p>
       <p className="desc">
         <Rich text={t(p.desc)} />
       </p>
@@ -168,10 +158,10 @@ export function Sheet({ lang }: { lang: Lang }) {
           <ul className="cv-tiles">
             {c.items.map((it) => {
               const [nom, ic] = Array.isArray(it) ? it : [it, null];
+              /* L'icône est dessinée en CSS (classe i-…), la classe lg-… donne la couleur. */
               return (
-                <li key={nom} className={`cv-tile ${ic ?? ''}`.trim()}>
-                  {ic && <Icon name={ic} />}
-                  <span>{nom}</span>
+                <li key={nom} className={ic ? `cv-tile i-${ic} ${ic}` : 'cv-tile'}>
+                  {nom}
                 </li>
               );
             })}
@@ -188,12 +178,7 @@ export function Sheet({ lang }: { lang: Lang }) {
     if (Array.isArray(inner) && inner.length === 0) return null;
     return (
       <section key={s.id} className="cv-sec" data-sec={s.id}>
-        <h2>
-          <span className="cv-forme" aria-hidden="true">
-            <Icon name={s.ic} />
-          </span>
-          {s[lang]}
-        </h2>
+        <h2 className={`h-${s.ic}`}>{s[lang]}</h2>
         {inner}
       </section>
     );
@@ -253,15 +238,11 @@ export function Sheet({ lang }: { lang: Lang }) {
             )}
           </p>
           {t(id.recherche) && (
-            <p className="cv-cible">
-              <Icon name="flag" cls="sm" />
-              <span>{t(id.recherche)}</span>
-            </p>
+            <p className="cv-cible">{t(id.recherche)}</p>
           )}
           <ul className="cv-contact">
             {contacts.map((c) => (
-              <li key={c.id}>
-                <Icon name={c.ic} />
+              <li key={c.id} className={`i-${c.ic}`}>
                 {c.href ? <a href={c.href}>{t(c.v)}</a> : t(c.v)}
               </li>
             ))}
@@ -299,14 +280,18 @@ export function Sheet({ lang }: { lang: Lang }) {
   );
 }
 
-/* Icônes réellement affichées : seules celles-là sont embarquées dans la page
-   (le sprite d'origine en contient 47, la page en utilise une vingtaine). */
-export function iconesUtilisees(): Set<string> {
-  const s = new Set<string>(['flag']);
-  SECTIONS.filter((x) => sectionVisible(x.id)).forEach((x) => s.add(x.ic));
-  CV.contact.concat(CV.liens).filter(visible).forEach((c) => s.add(c.ic));
-  CV.competences
-    .filter(visible)
-    .forEach((c) => c.tuiles && c.items.forEach((it) => Array.isArray(it) && s.add(it[1])));
-  return s;
+/* Icônes réellement affichées, par usage : seules celles-là sont embarquées dans
+   la page (le sprite d'origine en contient 47, la page en utilise une vingtaine). */
+export function iconesUtilisees() {
+  const uniques = (noms: string[]) => Array.from(new Set(noms));
+  return {
+    contacts: uniques(CV.contact.concat(CV.liens).filter(visible).map((c) => c.ic)),
+    tuiles: uniques(
+      CV.competences
+        .filter(visible)
+        .flatMap((c) => (c.tuiles ? c.items : []))
+        .flatMap((it) => (Array.isArray(it) ? [it[1]] : [])),
+    ),
+    titres: uniques(SECTIONS.filter((x) => sectionVisible(x.id)).map((x) => x.ic)),
+  };
 }

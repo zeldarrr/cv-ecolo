@@ -7,45 +7,56 @@ pour peser le moins possible (cours « L'écologie et l'IT »).
 
 ## Ce qui a été fait pour réduire l'impact
 
-| Mesure (transfert réseau compressé) | Avant | Après |
-|---|---|---|
-| Poids de la page | 452 Kio | **≈ 45 Kio** (photo comprise) |
-| Requêtes | 15 | 9 |
-| JavaScript envoyé | 7 fichiers, ~150 Kio | **0** |
+| Mesure (transfert réseau compressé) | Avant | 1re version | Actuelle |
+|---|---|---|---|
+| Poids de la page | 452 Kio | ≈ 45 Kio | **≈ 42 Kio** (photo comprise) |
+| Requêtes | 15 | 9 | **1** |
+| JavaScript envoyé | 7 fichiers, ~150 Kio | 0 | **0** |
+| Éléments HTML | — | 289 | **174** |
 
 - **Zéro JavaScript** : page statique générée au build (Pages Router +
   `unstable_runtimeJS: false`). Thème, ajustement à l'A4 et mise à l'échelle mobile
   sont écrits en CSS.
+- **Une seule requête** : `scripts/inline.mjs` intègre au HTML la feuille de style,
+  les polices et la photo AVIF. Rien ne bloque l'affichage.
+- **DOM léger** : les icônes sont posées en CSS sur des pseudo-éléments (plus aucun
+  `<svg>` dans la page) et les conteneurs inutiles ont disparu.
 - **Polices** : un sous-ensemble WOFF2 par graisse, limité aux glyphes affichés
-  (1 à 7 Kio chacun, contre 128 Kio) — `cv/fonts/subset.sh`.
-- **CSS** : seul ce que la page utilise (thème clair uniquement, sélecteurs inutiles
-  retirés) : ~6 Kio compressé.
-- **Photo** : 240 px, AVIF qualité 50 (6 Kio) + WebP de secours ; l'original
-  faisait 34 Kio — `cv/photo/optimize.sh`.
-- **Icônes** : seules les 21 affichées, SVG optimisés.
-- **Pas de favicon à télécharger** (icône `data:` vide), pas de 404.
+  (1 à 6 Kio chacun, contre 128 Kio) — `cv/fonts/subset.sh`.
+- **CSS** : thème clair unique, ni animation ni transition, formes simplifiées.
+- **Photo** : 240 px, AVIF qualité 50 (6 Kio) ; l'original faisait 34 Kio —
+  `cv/photo/optimize.sh`. Un WebP de secours n'est téléchargé que sans AVIF.
+- **Aucun tiers** : ni mesure d'audience, ni police distante, ni cookie.
+- **Accessibilité** : zone principale `<main>`, contrastes relevés au niveau AA.
 
-Mesuré en production sur un build `next build` ; ce sont des octets transférés, pas
-une mesure d'énergie.
+Ce sont des octets transférés et des scores d'outils, pas une mesure d'énergie.
 
 ## Mesurer
 
 Quelques outils à lancer sur l'adresse du site :
-[PageSpeed Insights](https://pagespeed.web.dev/),
+[EcoIndex](https://www.ecoindex.fr/),
 [Website Carbon](https://www.websitecarbon.com/),
-[EcoIndex](https://www.ecoindex.fr/), [GTmetrix](https://gtmetrix.com/).
+[PageSpeed Insights](https://pagespeed.web.dev/),
+[Yellow Lab Tools](https://yellowlab.tools/).
 
-Limites propres à GitHub Pages (hors du code) : les fichiers sont servis avec un
-cache de 10 minutes (`max-age=600`) et sans en-têtes personnalisables, ce que
-PageSpeed signale comme « durée de cache inefficace ». La page porte une balise
-`noindex` : le score SEO de Lighthouse en tient compte.
+## Choix assumés et limites
+
+- **CSS intégré** : certaines listes de bonnes pratiques conseillent un fichier CSS
+  séparé, réutilisable en cache d'une page à l'autre. Ici il n'y a qu'une page, et
+  GitHub Pages ne garde les fichiers que 10 minutes : l'intégrer est préférable.
+- **`noindex`** : le CV contient des coordonnées personnelles, il reste volontairement
+  hors des moteurs de recherche. Le score SEO de Lighthouse en tient compte.
+- **Zones tactiles sur mobile** : la feuille A4 est réduite à la largeur de l'écran,
+  les liens de contact y sont donc petits. Les corriger demanderait une mise en page
+  mobile différente.
+- **Hébergement** : durée de cache et compression (gzip) sont fixées par GitHub Pages.
 
 ## Reconstruire
 
 ```bash
 pnpm install
 pnpm dev            # http://localhost:3000
-pnpm build:pages    # export statique dans docs/ (chemin de base /cv-ecolo)
+pnpm build:pages    # build puis page unique dans docs/
 ```
 
 GitHub Pages sert le dossier `docs/` de la branche `main`.

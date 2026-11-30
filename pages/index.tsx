@@ -2,7 +2,7 @@ import Head from 'next/head';
 import type { PageConfig } from 'next';
 import { CV } from '../cv/cv-data';
 import { Sheet, iconesUtilisees } from '../cv/sheet';
-import { spriteFor } from '../cv/sprite';
+import { iconCss } from '../cv/sprite';
 
 /*
  * Éco-conception : page 100 % statique (générée au build) et livrée SANS
@@ -12,27 +12,23 @@ import { spriteFor } from '../cv/sprite';
 export const config: PageConfig = { unstable_runtimeJS: false };
 
 export default function CvPage() {
+  const { contacts, tuiles, titres } = iconesUtilisees();
   return (
     <>
       <Head>
         <title>{`${CV.identite.prenom} ${CV.identite.nom} — CV`}</title>
-        <meta name="description" content="CV de Luka Blanchard, développeur full-stack — stage de 12 à 14 semaines, mars / avril 2027." />
+        <meta
+          name="description"
+          content="CV of Luka Blanchard, full-stack developer — looking for a 12–14 week internship, March / April 2027."
+        />
         <meta name="robots" content="noindex" />
-        <meta name="color-scheme" content="light" />
         <meta name="theme-color" content="#EFF1F5" />
-        {/* Icône vide en data: évite une requête /favicon.ico (qui renverrait une 404). */}
         <link rel="icon" href="data:," />
+        <style dangerouslySetInnerHTML={{ __html: iconCss(contacts, tuiles, titres) }} />
       </Head>
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        style={{ display: 'none' }}
-        dangerouslySetInnerHTML={{ __html: spriteFor(iconesUtilisees()) }}
-      />
-      <div className="sheet-wrap">
-        <article className="sheet" aria-label="Curriculum vitae">
-          <Sheet lang="en" />
-        </article>
-      </div>
+      <main className="sheet" aria-label="Curriculum vitae">
+        <Sheet lang="en" />
+      </main>
     </>
   );
 }

@@ -4,7 +4,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "build:pages": "PAGES_BASE_PATH=/cv-ecolo next build && rm -rf docs && cp -r out docs && touch docs/.nojekyll"
+    "build:pages": "next build && node scripts/inline.mjs"
   },
   "dependencies": {
     "next": "16.0.10",
