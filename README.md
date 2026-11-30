@@ -36,7 +36,7 @@ Ce sont des octets transférés et des scores d'outils, pas une mesure d'énergi
 | Outil | 1re version | Actuelle |
 |---|---|---|
 | EcoIndex | A, 87/100 (23/11) | **A, 90/100** |
-| Website Carbon (réglage « hébergeur non vert ») | A+, 0,0048 g CO₂ | A+, 0,0045 g CO₂ |
+| [Website Carbon](https://www.websitecarbon.com/website/zeldarrr-github-io-cv-ecolo/) | non testé sur le site | **A+**, plus propre que 99 % des pages, < 0,01 g CO₂ par visite |
 | Yellow Lab Tools | 97/100 | **100/100** |
 | PageSpeed mobile (performance / accessibilité) | 99 / 87 | **100 / 95** |
 | PageSpeed ordinateur (performance / accessibilité) | 100 / 87 | **100 / 100** |
