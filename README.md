@@ -12,7 +12,7 @@ pour peser le moins possible (cours « L'écologie et l'IT »).
 | Poids de la page | 452 Kio | ≈ 45 Kio | **≈ 42 Kio** (photo comprise) |
 | Requêtes | 15 | 9 | **1** |
 | JavaScript envoyé | 7 fichiers, ~150 Kio | 0 | **0** |
-| Éléments HTML | — | 289 | **174** |
+| Éléments HTML | — | 289 | **175** |
 
 - **Zéro JavaScript** : page statique générée au build (Pages Router +
   `unstable_runtimeJS: false`). Thème, ajustement à l'A4 et mise à l'échelle mobile
@@ -30,6 +30,16 @@ pour peser le moins possible (cours « L'écologie et l'IT »).
 - **Accessibilité** : zone principale `<main>`, contrastes relevés au niveau AA.
 
 Ce sont des octets transférés et des scores d'outils, pas une mesure d'énergie.
+
+## Résultats (30/11/2026)
+
+| Outil | 1re version | Actuelle |
+|---|---|---|
+| EcoIndex | A, 87/100 (23/11) | **A, 90/100** |
+| Website Carbon (réglage « hébergeur non vert ») | A+, 0,0048 g CO₂ | A+, 0,0045 g CO₂ |
+| Yellow Lab Tools | 97/100 | **100/100** |
+| PageSpeed mobile (performance / accessibilité) | 99 / 87 | **100 / 95** |
+| PageSpeed ordinateur (performance / accessibilité) | 100 / 87 | **100 / 100** |
 
 ## Mesurer
 
