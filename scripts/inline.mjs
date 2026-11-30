@@ -13,6 +13,23 @@ const dataUri = (type, url) => `data:${type};base64,${lire(url).toString('base64
 
 let html = readFileSync('out/index.html', 'utf8');
 let secours = '';
+let impression = '';
+
+/* Retire le bloc `@media print{…}` d'une feuille et le met de côté. */
+function isolerImpression(css) {
+  const debut = css.indexOf('@media print{');
+  if (debut < 0) return css;
+  const ouverture = css.indexOf('{', debut);
+  let niveau = 0;
+  for (let i = ouverture; i < css.length; i++) {
+    if (css[i] === '{') niveau++;
+    else if (css[i] === '}' && --niveau === 0) {
+      impression += css.slice(ouverture + 1, i);
+      return css.slice(0, debut) + css.slice(i + 1);
+    }
+  }
+  throw new Error('inline : bloc @media print mal fermé');
+}
 
 /* CSS : chaque <link rel="stylesheet"> devient un <style>. */
 html = html.replace(/<link rel="preload" href="[^"]+\.css"[^>]*>/g, '');
@@ -23,7 +40,7 @@ html = html.replace(/<link rel="stylesheet" href="([^"]+\.css)"[^>]*>/g, (_, hre
       const url = path.posix.resolve(path.posix.dirname(href), police);
       return `url(${dataUri('font/woff2', url)})`;
     });
-  return `<style>${css.trim()}</style>`;
+  return `<style>${isolerImpression(css).trim()}</style>`;
 });
 
 /* Photo : AVIF dans la page, WebP en secours dans un fichier voisin. */
@@ -41,7 +58,12 @@ html = html
   .replace(/<noscript data-n-css(="")?><\/noscript>/, '')
   .replace(/<div id="__next">([\s\S]*)<\/div><\/body>/, '$1</body>')
   .replace(/<!-- -->/g, '')
-  .replace(/<\/style><style>/g, ''); // une seule balise <style>
+  .replace(/<\/style><style>/g, ''); // une seule balise <style> pour l'écran
+
+/* Feuille d'impression déclarée comme telle (repérée par les outils d'audit),
+   placée après les styles d'écran pour qu'elle l'emporte. */
+if (!impression) throw new Error('inline : règles d’impression introuvables');
+html = html.replace('</head>', () => `<style media="print">${impression}</style></head>`);
 
 /* Garde-fous : le build échoue plutôt que de publier une page incomplète. */
 for (const [motif, message] of [
