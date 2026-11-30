@@ -12,7 +12,7 @@ pour peser le moins possible (cours « L'écologie et l'IT »).
 | Poids de la page | 452 Kio | ≈ 45 Kio | **≈ 42 Kio** (photo comprise) |
 | Requêtes | 15 | 9 | **1** |
 | JavaScript envoyé | 7 fichiers, ~150 Kio | 0 | **0** |
-| Éléments HTML | — | 289 | **175** |
+| Éléments HTML | — | 289 | **153** |
 
 - **Zéro JavaScript** : page statique générée au build (Pages Router +
   `unstable_runtimeJS: false`). Thème, ajustement à l'A4 et mise à l'échelle mobile
@@ -35,7 +35,7 @@ Ce sont des octets transférés et des scores d'outils, pas une mesure d'énergi
 
 | Outil | 1re version | Actuelle |
 |---|---|---|
-| EcoIndex | A, 87/100 (23/11) | **A, 90/100** |
+| EcoIndex | A, 87/100 (23/11) | **A, 91/100** |
 | [Website Carbon](https://www.websitecarbon.com/website/zeldarrr-github-io-cv-ecolo/) | non testé sur le site | **A+**, plus propre que 99 % des pages, < 0,01 g CO₂ par visite |
 | Yellow Lab Tools | 97/100 | **100/100** |
 | PageSpeed mobile (performance / accessibilité) | 99 / 87 | **100 / 95** |
