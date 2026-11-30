@@ -4,6 +4,7 @@
  * est générée une fois au build et livrée sans aucun JavaScript.
  */
 
+import { Fragment } from 'react';
 import {
   CV,
   type Bullets,
@@ -52,13 +53,12 @@ function Rich({ text }: { text: string }) {
 
 function Tags({ list }: { list?: string[] }) {
   if (!list?.length) return null;
-  return (
-    <div className="cv-tags">
-      {list.map((x) => (
-        <span key={x}>{x}</span>
-      ))}
-    </div>
-  );
+  /* Pas de conteneur : les étiquettes sont posées directement dans l'entrée. */
+  return list.map((x) => (
+    <span key={x} className="tag">
+      {x}
+    </span>
+  ));
 }
 
 /* Un lien du CV ne pointe que vers https:, mailto: ou le site lui-même. */
@@ -96,10 +96,8 @@ export function Sheet({ lang }: { lang: Lang }) {
     const ou = t(e.lieu);
     return (
       <div key={e.id} className={`cv-entry${i === 0 ? ' vedette' : ''}`}>
-        <div className="row">
-          <span className="what">{t(e.poste)}</span>
-          <span className="when">{t(e.periode)}</span>
-        </div>
+        <span className="what">{t(e.poste)}</span>
+        <span className="when">{t(e.periode)}</span>
         <p className="who">
           <Lien x={e} />
           {t(e.org)}
@@ -118,10 +116,8 @@ export function Sheet({ lang }: { lang: Lang }) {
 
   const entryProj = (p: Projet) => (
     <div key={p.id} className="cv-entry">
-      <div className="row">
-        <span className="what">{t(p.nom)}</span>
-        <Lien x={p} />
-      </div>
+      <span className="what">{t(p.nom)}</span>
+      <Lien x={p} />
       <p className="who where">{t(p.role)}</p>
       <p className="desc">
         <Rich text={t(p.desc)} />
@@ -132,10 +128,8 @@ export function Sheet({ lang }: { lang: Lang }) {
 
   const entryForm = (f: Formation) => (
     <div key={f.id} className="cv-entry">
-      <div className="row">
-        <span className="what">{t(f.titre)}</span>
-        <span className="when">{t(f.periode)}</span>
-      </div>
+      <span className="what">{t(f.titre)}</span>
+      <span className="when">{t(f.periode)}</span>
       <p className="who">{t(f.org)}</p>
       <Bul points={f.points} />
     </div>
@@ -144,15 +138,13 @@ export function Sheet({ lang }: { lang: Lang }) {
   const skill = (c: Competence) => {
     if (c.enLigne) {
       return (
-        <div key={c.id} className="cv-skill inline">
-          <p className="cat">
-            {t(c.cat)} <span className="list">{c.items.map(nomItem).join(' · ')}</span>
-          </p>
-        </div>
+        <p key={c.id} className="cat">
+          {t(c.cat)} <span className="list">{c.items.map(nomItem).join(' · ')}</span>
+        </p>
       );
     }
     return (
-      <div key={c.id} className="cv-skill">
+      <Fragment key={c.id}>
         <p className="cat">{t(c.cat)}</p>
         {c.tuiles ? (
           <ul className="cv-tiles">
@@ -169,7 +161,7 @@ export function Sheet({ lang }: { lang: Lang }) {
         ) : (
           <p className="list">{c.items.map(nomItem).join(' · ')}</p>
         )}
-      </div>
+      </Fragment>
     );
   };
 
@@ -264,10 +256,8 @@ export function Sheet({ lang }: { lang: Lang }) {
           />
         </picture>
       </header>
-      <div className="cv-body">
-        <div className="cv-col main">{body('main')}</div>
-        <div className="cv-col side">{body('side')}</div>
-      </div>
+      <div className="cv-col main">{body('main')}</div>
+      <div className="cv-col side">{body('side')}</div>
       <footer className="cv-foot">
         <span>
           {id.prenom} {id.nom} — {t(id.titre)}
