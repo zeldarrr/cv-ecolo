@@ -1,0 +1,8 @@
+/* Style utilisé seulement à l'impression */
+@page { size: A4 portrait; margin: 0; }
+html, body {
+  background: #fff; padding: 0; margin: 0; display: block;
+  width: 210mm; height: 297mm;
+}
+.sheet { box-shadow: none; border-radius: 0; margin: 0; }
+a { color: inherit; text-decoration: none; }

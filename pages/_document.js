@@ -1,9 +1,6 @@
 import { Html, Head, Main, NextScript } from 'next/document';
 
-/*
- * Thème clair unique, décrit entièrement en CSS : pas de script pour l'appliquer,
- * pas de flash, pas de JavaScript du tout sur cette page.
- */
+// Sert à indiquer la langue de la page (utile pour les lecteurs d'écran).
 export default function Document() {
   return (
     <Html lang="en">
