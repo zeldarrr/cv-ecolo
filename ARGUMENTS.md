@@ -11,5 +11,5 @@
 1. **Pages statiques** : la page est fabriquée une fois, pas à chaque visite.
 2. **Images optimisées** : `next/image` adapte la taille et le format des images.
 3. **Découpage du code** : chaque page ne charge que le code dont elle a besoin.
-4. **Minification** : le code est compressé automatiquement en production.
+4. **Minification** : le code est réduit automatiquement en production.
 5. **Mise en cache** : les fichiers déjà téléchargés sont réutilisés.
